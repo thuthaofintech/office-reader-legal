@@ -3,65 +3,391 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Office Reader — Password Reset</title>
+    <meta name="referrer" content="no-referrer">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://cnqcrcwkzqnukqctkqat.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self';">
+    <title>Account Verification — Office Reader</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             display: flex;
+            flex-direction: column;
             justify-content: center;
             align-items: center;
             min-height: 100vh;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
+            background-color: #0B1220;
+            color: #F1F5F9;
+            padding: 24px;
         }
-        .card {
-            background: rgba(255, 255, 255, 0.12);
-            backdrop-filter: blur(20px);
-            border-radius: 24px;
-            padding: 48px;
+        main {
+            background-color: #15202E;
+            border: 1px solid #27324A;
+            border-radius: 16px;
+            padding: 40px 32px 28px;
             text-align: center;
-            max-width: 420px;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            max-width: 460px;
+            width: 100%;
         }
-        h1 { font-size: 1.75rem; margin-bottom: 16px; }
-        p { opacity: 0.95; line-height: 1.6; margin-bottom: 24px; }
-        .open-app {
-            display: inline-block;
-            padding: 14px 28px;
-            background: rgba(255, 255, 255, 0.25);
-            color: white;
-            text-decoration: none;
-            border-radius: 12px;
+        h1 { font-size: 1.5rem; font-weight: 800; color: #FFFFFF; margin-bottom: 12px; }
+        p { color: #CBD5E1; line-height: 1.6; margin-bottom: 24px; font-size: 0.95rem; }
+        .recovery-form {
+            display: none;
+            text-align: left;
+            margin-bottom: 20px;
+        }
+        .recovery-form label {
+            display: block;
+            font-size: 0.875rem;
             font-weight: 600;
-            transition: all 0.2s;
+            color: #E2E8F0;
+            margin-bottom: 6px;
         }
-        .open-app:hover { background: rgba(255, 255, 255, 0.4); transform: translateY(-2px); }
+        .recovery-form input {
+            width: 100%;
+            min-height: 46px;
+            padding: 12px 14px;
+            border: 1.5px solid #334155;
+            border-radius: 10px;
+            background-color: #0B1220;
+            color: #FFFFFF;
+            font-size: 0.95rem;
+            font-family: inherit;
+            margin-bottom: 14px;
+        }
+        .recovery-form input:focus { border-color: #2196F3; }
+        .recovery-form input:focus-visible, .btn-primary:focus-visible, .open-app:focus-visible, .support-links a:focus-visible {
+            outline: 2px solid #90CAF9;
+            outline-offset: 2px;
+        }
+        .btn-primary, .open-app {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 48px;
+            padding: 12px 24px;
+            background-color: #2196F3;
+            color: #0B1220;
+            text-decoration: none;
+            border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.96875rem;
+            font-family: inherit;
+            cursor: pointer;
+            margin-bottom: 16px;
+            transition: background-color 0.15s ease;
+        }
+        .btn-primary { width: 100%; margin-bottom: 8px; }
+        .btn-primary:hover, .open-app:hover { background-color: #90CAF9; }
+        .btn-primary:disabled { background-color: #475569; color: #CBD5E1; cursor: not-allowed; }
+        .status {
+            text-align: center;
+            padding: 12px 14px;
+            border-radius: 10px;
+            margin: 12px 0 16px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: none;
+        }
+        .status.success { display: block; background-color: #14532D; color: #DCFCE7; }
+        .status.error { display: block; background-color: #7F1D1D; color: #FEE2E2; }
+        .status.loading { display: block; background-color: #1E3A5F; color: #DBEAFE; }
+        .support-links {
+            border-top: 1px solid #27324A;
+            margin-top: 8px;
+            padding-top: 16px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 16px;
+        }
+        .support-links a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 44px;
+            padding: 4px 8px;
+            color: #90CAF9;
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+        .support-links a:hover { text-decoration: underline; }
     </style>
 </head>
 <body>
-<div class="card">
-    <h1>✅ Đặt mật khẩu thành công</h1>
-    <p id="msg">Mở app Office Reader trên điện thoại hoặc tablet để đăng nhập bằng mật khẩu mới.</p>
-    <a href="#" id="openApp" class="open-app" style="display:none;">Mở app Office Reader</a>
-</div>
-<script>
-(function() {
-    var isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
-    var hash = window.location.hash || '';
-    var appUrl = 'officereader://auth-callback' + hash;
+<main>
+    <h1 id="title">Verification Complete</h1>
+    <p id="msg">Open the Office Reader app on your Android phone or tablet to sign in and continue.</p>
 
-    if (isMobile && hash) {
-        document.getElementById('msg').textContent = 'Đang mở app...';
-        document.getElementById('openApp').href = appUrl;
-        document.getElementById('openApp').style.display = 'inline-block';
-        document.getElementById('openApp').textContent = 'Nhấn để mở app';
-        window.location.href = appUrl;
-    } else if (isMobile) {
-        document.getElementById('openApp').href = 'officereader://auth-callback';
-        document.getElementById('openApp').style.display = 'inline-block';
-    }
-})();
+    <form id="recoveryForm" class="recovery-form">
+        <label for="newPassword" id="labelNewPass">New Password (minimum 8 characters)</label>
+        <input type="password" id="newPassword" required minlength="8" maxlength="128" autocomplete="new-password">
+
+        <label for="confirmPassword" id="labelConfirmPass">Confirm New Password</label>
+        <input type="password" id="confirmPassword" required minlength="8" maxlength="128" autocomplete="new-password">
+
+        <button type="submit" id="savePassBtn" class="btn-primary">Update Password</button>
+    </form>
+
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+    <a href="#" id="openApp" class="open-app" style="display:none;">Open Office Reader</a>
+
+    <nav id="supportNav" class="support-links" aria-label="Support navigation">
+        <a id="portalLink" href="../">Legal &amp; Support Center</a>
+        <a id="contactLink" href="../contact/">Contact Support</a>
+    </nav>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.js"
+        integrity="sha384-KX6Y/AMIv9qA8TLCDul2JatZWeyrJVgj3Xu/0r30Nr05xO8md1+wHAgtdsRV9LoE"
+        crossorigin="anonymous"></script>
+<script>
+    (function() {
+        var isVi = ((navigator.language || '').toLowerCase().indexOf('vi') === 0);
+        if (isVi) {
+            document.documentElement.lang = 'vi';
+        }
+        var copy = isVi ? {
+            docSuccess: 'Xác thực tài khoản — Office Reader',
+            docError: 'Lỗi xác thực — Office Reader',
+            docRecovery: 'Đặt lại mật khẩu — Office Reader',
+            titleSuccess: 'Xác thực hoàn tất',
+            msgSuccess: 'Mở ứng dụng Office Reader trên điện thoại hoặc máy tính bảng Android để tiếp tục đăng nhập.',
+            titleError: 'Không thể hoàn tất xác thực',
+            errExpired: 'Liên kết xác thực đã hết hạn hoặc đã được sử dụng. Vui lòng mở lại ứng dụng và gửi yêu cầu mới.',
+            errAccess: 'Yêu cầu xác thực bị từ chối hoặc không hợp lệ. Vui lòng mở lại ứng dụng và thử lại.',
+            errGeneric: 'Không thể hoàn tất xác thực. Vui lòng mở lại ứng dụng và gửi yêu cầu mới, hoặc liên hệ bộ phận hỗ trợ.',
+            msgRedirect: 'Đang chuyển hướng về ứng dụng Office Reader...',
+            btnOpen: 'Mở ứng dụng Office Reader',
+            btnTapOpen: 'Nhấn để mở Office Reader',
+            titleRecovery: 'Đặt mật khẩu mới',
+            msgRecovery: 'Nhập mật khẩu mới cho tài khoản Office Reader của bạn, sau đó đăng nhập lại trong ứng dụng.',
+            labelNewPass: 'Mật khẩu mới (tối thiểu 8 ký tự)',
+            labelConfirmPass: 'Nhập lại mật khẩu mới',
+            btnSavePass: 'Cập nhật mật khẩu',
+            btnSavingPass: 'Đang cập nhật...',
+            errPassLength: 'Mật khẩu mới cần có ít nhất 8 ký tự.',
+            errPassMatch: 'Mật khẩu xác nhận không khớp.',
+            errSdkLoad: 'Không thể tải dịch vụ xác thực. Vui lòng tắt trình chặn script hoặc thử lại.',
+            errRecoverySession: 'Liên kết đặt lại mật khẩu đã hết hạn hoặc không hợp lệ. Vui lòng yêu cầu liên kết mới trong ứng dụng.',
+            msgUpdatingPass: 'Đang lưu mật khẩu mới...',
+            msgRecoveryDoneTitle: 'Đã cập nhật mật khẩu',
+            msgRecoveryDone: 'Mật khẩu tài khoản Office Reader của bạn đã được thay đổi thành công. Bạn có thể mở ứng dụng để đăng nhập bằng mật khẩu mới.',
+            navLabel: 'Điều hướng hỗ trợ',
+            portal: 'Trung tâm Pháp lý & Hỗ trợ',
+            contact: 'Liên hệ Hỗ trợ'
+        } : {
+            docSuccess: 'Account Verification — Office Reader',
+            docError: 'Verification Error — Office Reader',
+            docRecovery: 'Reset Password — Office Reader',
+            titleSuccess: 'Verification Complete',
+            msgSuccess: 'Open the Office Reader app on your Android phone or tablet to sign in and continue.',
+            titleError: 'Unable to Complete Verification',
+            errExpired: 'This verification link has expired or was already used. Please return to the app to request a new link.',
+            errAccess: 'Verification could not be authorized. Please return to the app and try again.',
+            errGeneric: 'Unable to complete verification. Please return to the app to request a new link, or contact support below.',
+            msgRedirect: 'Redirecting back to Office Reader...',
+            btnOpen: 'Open Office Reader',
+            btnTapOpen: 'Tap to Open Office Reader',
+            titleRecovery: 'Set a New Password',
+            msgRecovery: 'Enter a new password for your Office Reader account, then sign in inside the app.',
+            labelNewPass: 'New Password (minimum 8 characters)',
+            labelConfirmPass: 'Confirm New Password',
+            btnSavePass: 'Update Password',
+            btnSavingPass: 'Updating...',
+            errPassLength: 'Password must be at least 8 characters long.',
+            errPassMatch: 'Passwords do not match.',
+            errSdkLoad: 'Unable to load authentication service. Please disable script blockers and try again.',
+            errRecoverySession: 'This password reset link has expired or is invalid. Please request a new reset link in the app.',
+            msgUpdatingPass: 'Saving your new password...',
+            msgRecoveryDoneTitle: 'Password Updated',
+            msgRecoveryDone: 'Your Office Reader account password has been updated. Open the app and sign in with your new password.',
+            navLabel: 'Support navigation',
+            portal: 'Legal & Support Center',
+            contact: 'Contact Support'
+        };
+
+        var titleEl = document.getElementById('title');
+        var msgEl = document.getElementById('msg');
+        var openAppEl = document.getElementById('openApp');
+        var statusEl = document.getElementById('status');
+        var recoveryForm = document.getElementById('recoveryForm');
+        var savePassBtn = document.getElementById('savePassBtn');
+
+        document.title = copy.docSuccess;
+        titleEl.textContent = copy.titleSuccess;
+        msgEl.textContent = copy.msgSuccess;
+        openAppEl.textContent = copy.btnOpen;
+        document.getElementById('supportNav').setAttribute('aria-label', copy.navLabel);
+        document.getElementById('portalLink').textContent = copy.portal;
+        document.getElementById('contactLink').textContent = copy.contact;
+        document.getElementById('labelNewPass').textContent = copy.labelNewPass;
+        document.getElementById('labelConfirmPass').textContent = copy.labelConfirmPass;
+        savePassBtn.textContent = copy.btnSavePass;
+
+        function showStatus(text, kind) {
+            statusEl.className = 'status ' + kind;
+            statusEl.textContent = text;
+        }
+
+        function filterParams(usp, allowlist) {
+            var out = new URLSearchParams();
+            allowlist.forEach(function(k) {
+                var v = usp.get(k);
+                if (v) { out.set(k, v); }
+            });
+            return out.toString();
+        }
+
+        var isAndroid = /Android/i.test(navigator.userAgent);
+        var rawHash = window.location.hash || '';
+        var rawSearch = window.location.search || '';
+        var hashParams = new URLSearchParams(rawHash.replace(/^#/, ''));
+        var queryParams = new URLSearchParams(rawSearch);
+
+        // Immediately strip sensitive auth tokens/codes from address bar & history
+        if ((rawHash || rawSearch) && window.history && typeof window.history.replaceState === 'function') {
+            window.history.replaceState(null, '', window.location.pathname);
+        }
+
+        var err = hashParams.get('error') || queryParams.get('error');
+        var errCode = (hashParams.get('error_code') || queryParams.get('error_code') || err || '').toLowerCase();
+        if (err) {
+            document.title = copy.docError;
+            titleEl.textContent = copy.titleError;
+            if (errCode === 'otp_expired' || errCode === 'token_expired') {
+                msgEl.textContent = copy.errExpired;
+            } else if (errCode === 'access_denied' || errCode === 'invalid_request') {
+                msgEl.textContent = copy.errAccess;
+            } else {
+                msgEl.textContent = copy.errGeneric;
+            }
+            if (isAndroid) {
+                openAppEl.href = 'officereader://auth-callback';
+                openAppEl.style.display = 'inline-flex';
+            }
+            return;
+        }
+
+        var flowType = (hashParams.get('type') || queryParams.get('type') || '').toLowerCase();
+        var accessToken = hashParams.get('access_token') || '';
+        var refreshToken = hashParams.get('refresh_token') || '';
+        var tokenHash = queryParams.get('token_hash') || hashParams.get('token_hash') || '';
+        var authCode = queryParams.get('code') || '';
+
+        if (flowType === 'recovery' && (accessToken || tokenHash || authCode)) {
+            document.title = copy.docRecovery;
+            titleEl.textContent = copy.titleRecovery;
+            msgEl.textContent = copy.msgRecovery;
+
+            if (!window.supabase || typeof window.supabase.createClient !== 'function') {
+                showStatus(copy.errSdkLoad, 'error');
+                return;
+            }
+
+            function _d(s) { return atob(s).split('').reverse().join(''); }
+            var sb = window.supabase.createClient(
+                _d('b2MuZXNhYmFwdXMudGFxa3RjcWt1bnF6a3djcmNxbmMvLzpzcHR0aA=='),
+                _d('UHU4d055dHNfUVBWZi1SQkJxaUZ4YzBBOHJWRFZIdF9lbGJhaHNpbGJ1cF9icw=='),
+                { auth: { persistSession: false, detectSessionInUrl: false } }
+            );
+
+            recoveryForm.style.display = 'block';
+            var sessionReady = false;
+            var lastSubmitAt = 0;
+
+            (async function initRecovery() {
+                try {
+                    var res;
+                    if (accessToken && refreshToken) {
+                        res = await sb.auth.setSession({ access_token: accessToken, refresh_token: refreshToken });
+                    } else if (tokenHash) {
+                        res = await sb.auth.verifyOtp({ token_hash: tokenHash, type: 'recovery' });
+                    } else if (authCode) {
+                        res = await sb.auth.exchangeCodeForSession(authCode);
+                    }
+                    if (!res || res.error) {
+                        throw new Error('session_invalid');
+                    }
+                    sessionReady = true;
+                } catch (_) {
+                    recoveryForm.style.display = 'none';
+                    titleEl.textContent = copy.titleError;
+                    msgEl.textContent = copy.errRecoverySession;
+                    if (isAndroid) {
+                        openAppEl.href = 'officereader://auth-callback';
+                        openAppEl.style.display = 'inline-flex';
+                    }
+                }
+            })();
+
+            recoveryForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                var now = Date.now();
+                if (savePassBtn.disabled || (now - lastSubmitAt) < 1200) { return; }
+                if (!sessionReady) {
+                    showStatus(copy.errRecoverySession, 'error');
+                    return;
+                }
+                var pw = document.getElementById('newPassword').value;
+                var pw2 = document.getElementById('confirmPassword').value;
+                if (pw.length < 8) {
+                    showStatus(copy.errPassLength, 'error');
+                    return;
+                }
+                if (pw !== pw2) {
+                    showStatus(copy.errPassMatch, 'error');
+                    return;
+                }
+                lastSubmitAt = now;
+                savePassBtn.disabled = true;
+                savePassBtn.textContent = copy.btnSavingPass;
+                showStatus(copy.msgUpdatingPass, 'loading');
+                try {
+                    var upd = await sb.auth.updateUser({ password: pw });
+                    if (upd.error) {
+                        throw new Error(upd.error.message);
+                    }
+                    try { await sb.auth.signOut(); } catch (_) {}
+                    recoveryForm.style.display = 'none';
+                    titleEl.textContent = copy.msgRecoveryDoneTitle;
+                    msgEl.textContent = copy.msgRecoveryDone;
+                    showStatus(copy.msgRecoveryDoneTitle, 'success');
+                    if (isAndroid) {
+                        openAppEl.href = 'officereader://auth-callback?type=recovery';
+                        openAppEl.style.display = 'inline-flex';
+                    }
+                } catch (error) {
+                    showStatus(error && error.message ? error.message : copy.errGeneric, 'error');
+                    setTimeout(function() {
+                        savePassBtn.disabled = false;
+                        savePassBtn.textContent = copy.btnSavePass;
+                    }, 1000);
+                }
+            });
+            return;
+        }
+
+        var safeQuery = filterParams(queryParams, ['code', 'token_hash', 'type']);
+        var safeHash = filterParams(hashParams, ['access_token', 'refresh_token', 'expires_in', 'expires_at', 'token_type', 'type']);
+        var hasAuthPayload = Boolean(safeQuery || safeHash);
+        var appUrl = 'officereader://auth-callback' + (safeQuery ? '?' + safeQuery : '') + (safeHash ? '#' + safeHash : '');
+
+        if (isAndroid && hasAuthPayload) {
+            msgEl.textContent = copy.msgRedirect;
+            openAppEl.href = appUrl;
+            openAppEl.style.display = 'inline-flex';
+            openAppEl.textContent = copy.btnTapOpen;
+            window.location.href = appUrl;
+        } else if (isAndroid) {
+            openAppEl.href = 'officereader://auth-callback';
+            openAppEl.style.display = 'inline-flex';
+        }
+    })();
 </script>
 </body>
 </html>

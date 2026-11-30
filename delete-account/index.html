@@ -3,221 +3,346 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="no-referrer">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://cnqcrcwkzqnukqctkqat.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self';">
     <title>Delete Account — Office Reader</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, sans-serif;
-            line-height: 1.7;
-            color: #1a1a2e;
-            background: #f8f9fa;
-            padding: 0;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.65;
+            color: #0B1220;
+            background-color: #F8FAFC;
         }
-        .header {
-            background: linear-gradient(135deg, #c62828, #b71c1c);
-            color: white;
-            padding: 48px 24px;
-            text-align: center;
+        header {
+            background-color: #0B1220;
+            color: #FFFFFF;
+            padding: 48px 24px 40px;
+            border-bottom: 3px solid #C62828;
         }
-        .header h1 { font-size: 2rem; font-weight: 700; margin-bottom: 8px; }
-        .header p { opacity: 0.85; font-size: 0.95rem; }
-        .container {
-            max-width: 480px;
-            margin: -32px auto 48px;
-            background: white;
+        .header-inner { max-width: 540px; margin: 0 auto; }
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            min-height: 44px;
+            color: #90CAF9;
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            border-radius: 6px;
+        }
+        .back-link:hover { text-decoration: underline; }
+        .back-link:focus-visible { outline: 2px solid #90CAF9; outline-offset: 2px; }
+        header h1 { font-size: 2rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 6px; }
+        header p { color: #CBD5E1; font-size: 0.95rem; }
+        main {
+            max-width: 540px;
+            margin: 32px auto 48px;
+            background-color: #FFFFFF;
+            border: 1px solid #E5E7EB;
             border-radius: 16px;
-            box-shadow: 0 4px 24px rgba(0,0,0,0.08);
-            padding: 40px 32px;
+            padding: 36px 32px;
         }
         .warning {
-            background: #fff3e0;
-            border-left: 4px solid #e65100;
-            padding: 16px 20px;
-            border-radius: 8px;
-            margin-bottom: 24px;
+            background-color: #FFF3E0;
+            border-left: 4px solid #E65100;
+            padding: 14px 18px;
+            border-radius: 0 10px 10px 0;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+            color: #7C2D12;
         }
-        .warning p { margin-bottom: 0; color: #e65100; font-size: 0.9rem; }
+        .note {
+            background-color: #EEF4FB;
+            border-left: 4px solid #1976D2;
+            padding: 14px 18px;
+            border-radius: 0 10px 10px 0;
+            margin-bottom: 24px;
+            font-size: 0.9rem;
+            color: #0B1220;
+        }
         label {
             display: block;
             font-weight: 600;
             margin-bottom: 6px;
-            color: #3c4043;
+            color: #374151;
             font-size: 0.9rem;
         }
-        input {
+        input[type="email"], input[type="password"] {
             width: 100%;
-            padding: 12px 16px;
-            border: 2px solid #e0e0e0;
+            min-height: 46px;
+            padding: 12px 14px;
+            border: 1.5px solid #D1D5DB;
             border-radius: 10px;
-            font-size: 1rem;
+            font-size: 0.95rem;
+            font-family: inherit;
+            color: #0B1220;
             margin-bottom: 16px;
-            transition: border-color 0.2s;
-            outline: none;
+            transition: border-color 0.15s ease;
         }
-        input:focus { border-color: #c62828; }
+        input[type="email"]:focus, input[type="password"]:focus { border-color: #C62828; }
+        input:focus-visible, .btn:focus-visible, footer a:focus-visible {
+            outline: 2px solid #C62828;
+            outline-offset: 2px;
+        }
+        .confirm-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin: 4px 0 20px;
+            padding: 12px 14px;
+            background-color: #FEF2F2;
+            border: 1px solid #FECACA;
+            border-radius: 10px;
+        }
+        .confirm-row input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-top: 2px;
+            flex-shrink: 0;
+            accent-color: #C62828;
+            cursor: pointer;
+        }
+        .confirm-row label {
+            margin: 0;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: #7F1D1D;
+            cursor: pointer;
+        }
         .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
             width: 100%;
-            padding: 14px;
+            min-height: 48px;
+            padding: 12px 18px;
             border: none;
             border-radius: 10px;
-            font-size: 1rem;
-            font-weight: 600;
+            font-size: 0.96875rem;
+            font-weight: 700;
+            font-family: inherit;
             cursor: pointer;
-            transition: all 0.2s;
+            text-decoration: none;
+            text-align: center;
+            overflow-wrap: anywhere;
+            transition: background-color 0.15s ease;
         }
         .btn-delete {
-            background: #c62828;
-            color: white;
+            background-color: #C62828;
+            color: #FFFFFF;
             margin-bottom: 12px;
         }
-        .btn-delete:hover { background: #b71c1c; }
-        .btn-delete:disabled {
-            background: #e57373;
-            cursor: not-allowed;
-        }
+        .btn-delete:hover { background-color: #B71C1C; }
+        .btn-delete:disabled { background-color: #FFCDD2; color: #7F1D1D; opacity: 1; cursor: not-allowed; }
         .btn-cancel {
-            background: #f5f5f5;
-            color: #3c4043;
+            background-color: #F1F5F9;
+            color: #374151;
         }
-        .btn-cancel:hover { background: #e0e0e0; }
+        .btn-cancel:hover { background-color: #E2E8F0; }
         .status {
             text-align: center;
-            padding: 16px;
+            padding: 14px 16px;
             border-radius: 10px;
             margin-top: 16px;
-            font-size: 0.95rem;
+            font-size: 0.925rem;
+            font-weight: 600;
             display: none;
         }
-        .status.success { display: block; background: #e8f5e9; color: #2e7d32; }
-        .status.error { display: block; background: #ffebee; color: #c62828; }
-        .status.loading { display: block; background: #e3f2fd; color: #1565c0; }
-        .footer {
+        .status.success { display: block; background-color: #E8F5E9; color: #2E7D32; }
+        .status.error { display: block; background-color: #FFEBEE; color: #C62828; }
+        .status.loading { display: block; background-color: #E3F2FD; color: #1565C0; }
+        footer {
+            border-top: 1px solid #E5E7EB;
             text-align: center;
-            padding: 24px;
-            color: #80868b;
+            padding: 20px 24px 28px;
+            color: #566677;
             font-size: 0.85rem;
         }
-        a { color: #1a73e8; text-decoration: none; }
-        a:hover { text-decoration: underline; }
-        @media (max-width: 600px) {
-            .container { margin: -16px 12px 32px; padding: 24px 20px; }
-            .header { padding: 32px 16px; }
-            .header h1 { font-size: 1.5rem; }
+        .footer-nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 4px 16px;
+            margin-top: 6px;
+        }
+        .footer-nav a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 44px;
+            padding: 0 4px;
+            color: #1565C0;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 4px;
+        }
+        .footer-nav a:hover { text-decoration: underline; }
+        .footer-nav a:focus-visible { outline-color: #1976D2; }
+        @media (max-width: 640px) {
+            main { margin: 20px 16px 32px; padding: 24px 20px; }
+            header { padding: 32px 16px 28px; }
+            header h1 { font-size: 1.6rem; }
         }
     </style>
 </head>
 <body>
 
-<div class="header">
-    <h1>Delete Account</h1>
-    <p>Office Reader — Document Viewer & PDF Tools</p>
-</div>
+<header>
+    <div class="header-inner">
+        <a class="back-link" href="../">&larr; Legal &amp; Support Center</a>
+        <h1>Delete Account</h1>
+        <p>Instant Self-Service Account &amp; Data Erasure</p>
+    </div>
+</header>
 
-<div class="container">
+<main>
     <div class="warning">
-        <p><strong>Warning:</strong> This will permanently delete all your data including profile, stats, avatar, and leaderboard progress. This action cannot be undone.</p>
+        <strong>Irreversible Action:</strong> Deleting your account permanently erases your profile, avatar, synced bookmarks, document annotations/notes, reading stats, streak, XP, leaderboard entries, and account-linked feedback records from Supabase. <strong>This does not cancel an active Google Play Pro subscription</strong> — cancel subscriptions in Google Play Store &rarr; Payments &amp; subscriptions.
     </div>
 
-    <div style="background: #e8f0fe; border-left: 4px solid #1a73e8; padding: 16px 20px; border-radius: 8px; margin-bottom: 24px;">
-        <p style="margin-bottom: 0; color: #174ea6; font-size: 0.9rem;"><strong>Note:</strong> Account creation is entirely optional in Office Reader. All core features (document viewing, PDF tools, scanning, file management) work fully without an account. This page is only for users who have previously created an optional account and wish to delete it.</p>
+    <div class="note">
+        <strong>Optional Account Notice:</strong> You only need this page if you previously created an optional Office Reader Email/Password account. Local files on your phone are never stored on our servers.
     </div>
 
-    <form id="deleteForm" onsubmit="return false;">
-        <label for="email">Email</label>
-        <input type="email" id="email" placeholder="Enter your email" required autocomplete="email">
+    <form id="deleteForm">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" placeholder="Enter your account email" required maxlength="254" autocomplete="email">
 
         <label for="password">Password</label>
-        <input type="password" id="password" placeholder="Enter your password" required autocomplete="current-password">
+        <input type="password" id="password" placeholder="Enter your password" required maxlength="128" autocomplete="current-password">
 
-        <button type="button" class="btn btn-delete" id="deleteBtn">
-            Delete My Account
-        </button>
-        <a href="../"><button type="button" class="btn btn-cancel">Cancel</button></a>
+        <div class="confirm-row">
+            <input type="checkbox" id="confirmDelete" required>
+            <label for="confirmDelete">I understand this permanently deletes my Office Reader account and all synced server data, and cannot be undone.</label>
+        </div>
+
+        <button type="submit" class="btn btn-delete" id="deleteBtn">Delete My Account Permanently</button>
+        <a href="../" class="btn btn-cancel">Cancel</a>
     </form>
 
-    <div id="status" class="status"></div>
-</div>
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+</main>
 
-<div class="footer">
+<footer>
     <p>&copy; 2026 TechLead. All rights reserved.</p>
-    <p style="margin-top: 8px;">
-        <a href="../privacy-policy/">Privacy Policy</a> &middot;
+    <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="../privacy-policy/">Privacy Policy</a>
         <a href="../terms/">Terms of Service</a>
-    </p>
-</div>
+        <a href="../data-deletion-request/">Data Deletion Request</a>
+        <a href="../contact/">Contact Support</a>
+    </nav>
+</footer>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.js"
+        integrity="sha384-KX6Y/AMIv9qA8TLCDul2JatZWeyrJVgj3Xu/0r30Nr05xO8md1+wHAgtdsRV9LoE"
+        crossorigin="anonymous"></script>
 <script>
-(function() {
-    // Obfuscated credentials (base64 + reversed)
-    function _d(s) { return atob(s).split('').reverse().join(''); }
-    var sb = window.supabase.createClient(
-        _d('b2MuZXNhYmFwdXMudGFxa3RjcWt1bnF6a3djcmNxbmMvLzpzcHR0aA=='),
-        _d('UHU4d055dHNfUVBWZi1SQkJxaUZ4YzBBOHJWRFZIdF9lbGJhaHNpbGJ1cF9icw==')
-    );
+    (function() {
+        var form = document.getElementById('deleteForm');
+        var deleteBtn = document.getElementById('deleteBtn');
+        var confirmBox = document.getElementById('confirmDelete');
 
-    function showStatus(message, type) {
-        var el = document.getElementById('status');
-        el.className = 'status ' + type;
-        el.textContent = message;
-    }
+        function showStatus(message, type) {
+            var el = document.getElementById('status');
+            el.className = 'status ' + type;
+            el.textContent = message;
+        }
 
-    function setLoading(loading) {
-        var btn = document.getElementById('deleteBtn');
-        btn.disabled = loading;
-        btn.textContent = loading ? 'Deleting...' : 'Delete My Account';
-    }
-
-    document.getElementById('deleteBtn').addEventListener('click', async function() {
-        var email = document.getElementById('email').value.trim();
-        var password = document.getElementById('password').value;
-
-        if (!email || !password) {
-            showStatus('Please enter both email and password.', 'error');
+        if (!window.supabase || typeof window.supabase.createClient !== 'function') {
+            deleteBtn.disabled = true;
+            showStatus('Unable to load authentication service. Please disable script blockers or request account deletion via finai.technology.vn@gmail.com.', 'error');
             return;
         }
 
-        setLoading(true);
-        showStatus('Signing in...', 'loading');
+        function _d(s) { return atob(s).split('').reverse().join(''); }
+        var sb = window.supabase.createClient(
+            _d('b2MuZXNhYmFwdXMudGFxa3RjcWt1bnF6a3djcmNxbmMvLzpzcHR0aA=='),
+            _d('UHU4d055dHNfUVBWZi1SQkJxaUZ4YzBBOHJWRFZIdF9lbGJhaHNpbGJ1cF9icw=='),
+            { auth: { persistSession: false, detectSessionInUrl: false } }
+        );
+        var lastClickAt = 0;
+        var loadingStartedAt = 0;
+        var releaseTimer = null;
 
-        try {
-            // 1. Sign in to verify identity
-            var authResult = await sb.auth.signInWithPassword({ email: email, password: password });
-            if (authResult.error) {
-                throw new Error(authResult.error.message);
+        function setLoading(loading) {
+            if (loading) {
+                if (releaseTimer) {
+                    clearTimeout(releaseTimer);
+                    releaseTimer = null;
+                }
+                loadingStartedAt = Date.now();
+                deleteBtn.disabled = true;
+                deleteBtn.textContent = 'Deleting...';
+            } else {
+                var waitMs = Math.max(0, 1000 - (Date.now() - loadingStartedAt));
+                releaseTimer = setTimeout(function() {
+                    deleteBtn.disabled = false;
+                    deleteBtn.textContent = 'Delete My Account Permanently';
+                    releaseTimer = null;
+                }, waitMs);
             }
+        }
 
-            var userId = authResult.data.user.id;
+        async function deleteSignedInAccount(userId) {
             showStatus('Deleting account...', 'loading');
-
-            // 2. Delete avatar from storage via Storage API (best-effort)
             try {
                 await sb.storage.from('avatars').remove([userId + '/avatar.jpg']);
-            } catch (e) {
-                console.warn('Avatar delete failed (may not exist):', e);
+            } catch (_) {
+                // Best-effort avatar cleanup when no custom avatar exists
             }
 
-            // 3. Call server-side function to delete user_stats, profiles + auth user
             var rpcResult = await sb.rpc('delete_own_account');
             if (rpcResult.error) {
                 throw new Error(rpcResult.error.message);
             }
 
-            // 4. Sign out locally (best-effort, auth user already deleted server-side)
             try {
                 await sb.auth.signOut();
-            } catch (e) {
-                console.warn('Sign out failed (expected if auth user already deleted):', e);
+            } catch (_) {
+                // Auth session is already invalidated once account row is removed
             }
 
-            showStatus('Your account data has been deleted successfully. You can close this page.', 'success');
-            document.getElementById('deleteForm').style.display = 'none';
-        } catch (error) {
-            showStatus('Error: ' + error.message, 'error');
-            setLoading(false);
+            showStatus('Your account and all synced server data have been permanently deleted.', 'success');
+            form.style.display = 'none';
         }
-    });
-})();
+
+        form.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            var now = Date.now();
+            if (deleteBtn.disabled || (now - lastClickAt) < 1200) { return; }
+            if (!form.reportValidity()) { return; }
+
+            var email = document.getElementById('email').value.trim();
+            var password = document.getElementById('password').value;
+            if (!email || !password) {
+                showStatus('Please enter both email and password.', 'error');
+                return;
+            }
+            if (!confirmBox.checked) {
+                showStatus('Please confirm permanent deletion before continuing.', 'error');
+                return;
+            }
+            lastClickAt = now;
+
+            setLoading(true);
+            showStatus('Verifying credentials...', 'loading');
+            try {
+                var authResult = await sb.auth.signInWithPassword({ email: email, password: password });
+                if (authResult.error) {
+                    throw new Error(authResult.error.message);
+                }
+                await deleteSignedInAccount(authResult.data.user.id);
+            } catch (error) {
+                try { await sb.auth.signOut(); } catch (_) {}
+                showStatus('Error: ' + (error && error.message ? error.message : 'Unable to verify credentials.'), 'error');
+                setLoading(false);
+            }
+        });
+    })();
 </script>
 
 </body>

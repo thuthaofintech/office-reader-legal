@@ -3,271 +3,281 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="no-referrer">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://api.web3forms.com; object-src 'none'; base-uri 'self'; form-action 'self' https://api.web3forms.com;">
     <title>Data Deletion Request — Office Reader</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, sans-serif;
-            line-height: 1.7;
-            color: #1a1a2e;
-            background: #f8f9fa;
-            padding: 0;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.65;
+            color: #0B1220;
+            background-color: #F8FAFC;
         }
-        .header {
-            background: linear-gradient(135deg, #1a73e8, #174ea6);
-            color: white;
-            padding: 48px 24px;
-            text-align: center;
+        header {
+            background-color: #0B1220;
+            color: #FFFFFF;
+            padding: 48px 24px 40px;
+            border-bottom: 3px solid #2196F3;
         }
-        .header h1 { font-size: 2rem; font-weight: 700; margin-bottom: 8px; }
-        .header p { opacity: 0.85; font-size: 0.95rem; }
-        .container {
-            max-width: 560px;
-            margin: -32px auto 48px;
-            background: white;
-            border-radius: 16px;
-            box-shadow: 0 4px 24px rgba(0,0,0,0.08);
-            padding: 40px 32px;
-        }
-        .info-box {
-            background: #e8f0fe;
-            border-left: 4px solid #1a73e8;
-            padding: 16px 20px;
-            border-radius: 8px;
-            margin-bottom: 24px;
-        }
-        .info-box p { margin-bottom: 0; color: #174ea6; font-size: 0.9rem; }
-        .info-box a { color: #c62828; font-weight: 600; }
-        .options {
-            margin-bottom: 24px;
-        }
-        .option-card {
-            border: 2px solid #e0e0e0;
-            border-radius: 12px;
-            padding: 20px;
-            margin-bottom: 16px;
-            transition: border-color 0.2s;
-        }
-        .option-card:hover { border-color: #1a73e8; }
-        .option-card h3 { color: #1a73e8; margin-bottom: 8px; font-size: 1rem; }
-        .option-card p { font-size: 0.9rem; color: #3c4043; margin-bottom: 12px; }
-        .option-card .btn {
-            display: inline-block;
-            padding: 10px 20px;
-            border-radius: 8px;
-            font-size: 0.9rem;
-            font-weight: 600;
+        .header-inner { max-width: 600px; margin: 0 auto; }
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            min-height: 44px;
+            color: #90CAF9;
             text-decoration: none;
-            transition: all 0.2s;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            border-radius: 6px;
         }
-        .btn-primary { background: #1a73e8; color: white; }
-        .btn-primary:hover { background: #174ea6; }
-        .btn-danger { background: #c62828; color: white; }
-        .btn-danger:hover { background: #b71c1c; }
-        h2 {
-            font-size: 1.15rem;
-            color: #1a1a2e;
-            margin-bottom: 16px;
+        .back-link:hover { text-decoration: underline; }
+        .back-link:focus-visible { outline: 2px solid #90CAF9; outline-offset: 2px; }
+        header h1 { font-size: 2rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 6px; }
+        header p { color: #CBD5E1; font-size: 0.95rem; }
+        main {
+            max-width: 600px;
+            margin: 32px auto 48px;
+            background-color: #FFFFFF;
+            border: 1px solid #E5E7EB;
+            border-radius: 16px;
+            padding: 36px 32px;
         }
+        .callout {
+            background-color: #EEF4FB;
+            border-left: 4px solid #1976D2;
+            padding: 14px 18px;
+            border-radius: 0 10px 10px 0;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+            color: #0B1220;
+        }
+        .callout a { color: #C62828; font-weight: 700; text-decoration: none; border-radius: 4px; }
+        .callout a:hover { text-decoration: underline; }
+        h2 { font-size: 1.15rem; font-weight: 800; color: #0B1220; margin: 24px 0 14px; }
         label {
             display: block;
             font-weight: 600;
             margin-bottom: 6px;
-            color: #3c4043;
+            color: #374151;
             font-size: 0.9rem;
         }
         input, textarea, select {
             width: 100%;
-            padding: 12px 16px;
-            border: 2px solid #e0e0e0;
+            min-height: 46px;
+            padding: 12px 14px;
+            border: 1.5px solid #D1D5DB;
             border-radius: 10px;
-            font-size: 1rem;
+            font-size: 0.95rem;
+            color: #0B1220;
+            background-color: #FFFFFF;
             margin-bottom: 16px;
-            transition: border-color 0.2s;
-            outline: none;
             font-family: inherit;
         }
-        input:focus, textarea:focus, select:focus { border-color: #1a73e8; }
-        textarea { resize: vertical; min-height: 100px; }
+        input:focus, textarea:focus, select:focus { border-color: #1976D2; }
+        input:focus-visible, textarea:focus-visible, select:focus-visible, .btn-submit:focus-visible, a:focus-visible {
+            outline: 2px solid #1976D2;
+            outline-offset: 2px;
+        }
+        textarea { resize: vertical; min-height: 104px; }
         .btn-submit {
             width: 100%;
-            padding: 14px;
+            min-height: 48px;
+            padding: 12px 20px;
             border: none;
             border-radius: 10px;
-            font-size: 1rem;
-            font-weight: 600;
+            font-size: 0.96875rem;
+            font-weight: 700;
+            font-family: inherit;
             cursor: pointer;
-            background: #1a73e8;
-            color: white;
-            transition: all 0.2s;
+            background-color: #1976D2;
+            color: #FFFFFF;
+            transition: background-color 0.15s ease;
         }
-        .btn-submit:hover { background: #174ea6; }
-        .divider {
-            text-align: center;
-            margin: 28px 0;
-            color: #80868b;
-            font-size: 0.85rem;
-        }
-        .divider::before, .divider::after {
-            content: '';
-            display: inline-block;
-            width: 40%;
-            height: 1px;
-            background: #e0e0e0;
-            vertical-align: middle;
-            margin: 0 12px;
-        }
-        .footer {
-            text-align: center;
-            padding: 24px;
-            color: #80868b;
-            font-size: 0.85rem;
-        }
-        a { color: #1a73e8; text-decoration: none; }
-        a:hover { text-decoration: underline; }
+        .btn-submit:hover { background-color: #1565C0; }
+        .btn-submit:disabled { background-color: #90CAF9; color: #0B1220; cursor: not-allowed; }
         .status {
             text-align: center;
-            padding: 16px;
+            padding: 14px 16px;
             border-radius: 10px;
             margin-top: 16px;
-            font-size: 0.95rem;
+            font-size: 0.925rem;
+            font-weight: 600;
             display: none;
         }
-        .status.success { display: block; background: #e8f5e9; color: #2e7d32; }
-        .status.error { display: block; background: #ffebee; color: #c62828; }
-        .status.loading { display: block; background: #e3f2fd; color: #1565c0; }
-        .btn-submit:disabled { background: #90caf9; cursor: not-allowed; }
-        @media (max-width: 600px) {
-            .container { margin: -16px 12px 32px; padding: 24px 20px; }
-            .header { padding: 32px 16px; }
-            .header h1 { font-size: 1.5rem; }
+        .status.success { display: block; background-color: #E8F5E9; color: #2E7D32; }
+        .status.error { display: block; background-color: #FFEBEE; color: #C62828; }
+        .status.loading { display: block; background-color: #E3F2FD; color: #1565C0; }
+        footer {
+            border-top: 1px solid #E5E7EB;
+            text-align: center;
+            padding: 20px 24px 28px;
+            color: #566677;
+            font-size: 0.85rem;
+        }
+        .footer-nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 4px 16px;
+            margin-top: 6px;
+        }
+        .footer-nav a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 44px;
+            padding: 0 4px;
+            color: #1565C0;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 4px;
+        }
+        .footer-nav a:hover { text-decoration: underline; }
+        @media (max-width: 640px) {
+            main { margin: 20px 16px 32px; padding: 24px 20px; }
+            header { padding: 32px 16px 28px; }
+            header h1 { font-size: 1.6rem; }
         }
     </style>
 </head>
 <body>
 
-<div class="header">
-    <h1>Data Deletion Request</h1>
-    <p>Office Reader — Document Viewer & PDF Tools</p>
-</div>
+<header>
+    <div class="header-inner">
+        <a class="back-link" href="../">&larr; Legal &amp; Support Center</a>
+        <h1>Data Deletion Request</h1>
+        <p>Request Partial Data Removal Without Closing Your Account</p>
+    </div>
+</header>
 
-<div class="container">
-    <div class="info-box">
-        <p><strong>Note:</strong> Account creation is entirely optional in Office Reader. All core features (document viewing, PDF tools, scanning, file management) work fully without an account. This page is only for users who have previously created an optional account and wish to request data deletion.</p>
+<main>
+    <div class="callout">
+        <strong>Want full account erasure instead?</strong> Delete your entire optional account and all synced records immediately via our <a href="../delete-account/">Instant Self-Service Account Deletion Page</a> or inside the App (<strong>Profile &rarr; Delete Account</strong>).
     </div>
 
-    <div class="info-box">
-        <p><strong>Quick option:</strong> You can instantly delete your entire account and all data from the app (Profile &rarr; Delete Account) or via our <a href="../delete-account/">self-service deletion page</a>.</p>
-    </div>
-
-    <div class="options">
-        <div class="option-card">
-            <h3>Option 1: Delete Entire Account</h3>
-            <p>Permanently delete your account and all associated data (profile, stats, avatar, leaderboard progress). This is instant and irreversible.</p>
-            <a href="../delete-account/" class="btn btn-danger">Delete My Account</a>
-        </div>
-
-        <div class="option-card">
-            <h3>Option 2: Request Partial Data Deletion</h3>
-            <p>Request deletion of specific data without deleting your entire account. Fill out the form below and we will process your request within 7 business days.</p>
-        </div>
-    </div>
-
-    <div class="divider">Partial Deletion Request Form</div>
-
+    <h2>Partial Data Deletion Form</h2>
     <form id="requestForm">
         <input type="hidden" name="access_key" id="ak" value="">
         <input type="hidden" name="subject" value="[Office Reader] Data Deletion Request">
         <input type="hidden" name="from_name" value="Office Reader — Data Deletion">
-        <input type="checkbox" name="botcheck" style="display: none;">
+        <input type="checkbox" name="botcheck" style="display: none;" tabindex="-1" autocomplete="off">
 
-        <label for="email">Email associated with your account *</label>
-        <input type="email" name="email" id="email" placeholder="your-email@example.com" required autocomplete="email">
+        <label for="email">Account Email Address *</label>
+        <input type="email" name="email" id="email" placeholder="name@example.com" required maxlength="254" autocomplete="email">
 
-        <label for="dataType">What data would you like deleted? *</label>
+        <label for="dataType">Data Category to Delete *</label>
         <select name="Data Type" id="dataType" required>
-            <option value="">— Select —</option>
+            <option value="">— Select category —</option>
             <option value="Profile information (display name, avatar)">Profile information (display name, avatar)</option>
+            <option value="Synced bookmarks & document annotations/notes">Synced bookmarks &amp; document annotations/notes</option>
             <option value="Activity stats (documents opened, streak, XP)">Activity stats (documents opened, streak, XP)</option>
             <option value="Leaderboard data">Leaderboard data</option>
-            <option value="Analytics & crash report data">Analytics & crash report data</option>
+            <option value="In-app feedback / bug reports">In-app feedback / bug reports</option>
+            <option value="Analytics & diagnostic records">Analytics &amp; diagnostic records</option>
             <option value="Other (see details)">Other (describe below)</option>
         </select>
 
-        <label for="details">Additional details (optional)</label>
-        <textarea name="Details" id="details" placeholder="Describe what specific data you want deleted..."></textarea>
+        <label for="details">Additional Details (Optional)</label>
+        <textarea name="Details" id="details" placeholder="Specify which records you would like removed..." maxlength="4000"></textarea>
 
-        <button type="submit" class="btn-submit" id="submitBtn">Submit Request</button>
+        <button type="submit" class="btn-submit" id="submitBtn">Submit Deletion Request</button>
     </form>
 
-    <div id="status" class="status"></div>
-</div>
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+</main>
 
-<div class="footer">
+<footer>
     <p>&copy; 2026 TechLead. All rights reserved.</p>
-    <p style="margin-top: 8px;">
-        <a href="../privacy-policy/">Privacy Policy</a> &middot;
-        <a href="../terms/">Terms of Service</a> &middot;
-        <a href="../contact/">Contact</a>
-    </p>
-</div>
+    <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="../privacy-policy/">Privacy Policy</a>
+        <a href="../terms/">Terms of Service</a>
+        <a href="../delete-account/">Delete Account</a>
+        <a href="../contact/">Contact Support</a>
+    </nav>
+</footer>
 
 <script>
-function _d(s) { return atob(s).trim().split('').reverse().join(''); }
-document.getElementById('ak').value = _d('Nzc2ZmI2Zjg3OGZhLTcxZmEtMjg0NC1iNWRhLWNkZWVjNWE4Cg==');
+    (function() {
+        function _d(s) { return atob(s).trim().split('').reverse().join(''); }
+        document.getElementById('ak').value = _d('Nzc2ZmI2Zjg3OGZhLTcxZmEtMjg0NC1iNWRhLWNkZWVjNWE4Cg==');
 
-var form = document.getElementById('requestForm');
-var statusEl = document.getElementById('status');
-var submitBtn = document.getElementById('submitBtn');
+        var form = document.getElementById('requestForm');
+        var statusEl = document.getElementById('status');
+        var submitBtn = document.getElementById('submitBtn');
+        var lastSubmitAt = 0;
 
-form.addEventListener('submit', function(e) {
-    e.preventDefault();
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            var now = Date.now();
+            if (submitBtn.disabled || (now - lastSubmitAt) < 1200) { return; }
 
-    var email = document.getElementById('email').value.trim();
-    var dataType = document.getElementById('dataType').value;
-    if (!email || !dataType) return;
+            var email = document.getElementById('email').value.trim();
+            var dataType = document.getElementById('dataType').value;
+            var details = document.getElementById('details').value.trim();
+            if (!email || !dataType) {
+                statusEl.className = 'status error';
+                statusEl.textContent = 'Please provide your email address and select a data category.';
+                return;
+            }
+            lastSubmitAt = now;
 
-    // Update subject with data type
-    form.querySelector('[name="subject"]').value = '[Office Reader] Data Deletion Request — ' + dataType;
+            form.querySelector('[name="subject"]').value = '[Office Reader] Data Deletion Request — ' + dataType;
 
-    submitBtn.disabled = true;
-    submitBtn.textContent = 'Sending...';
-    statusEl.className = 'status loading';
-    statusEl.textContent = 'Sending your request...';
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Submitting...';
+            statusEl.className = 'status loading';
+            statusEl.textContent = 'Submitting your deletion request...';
 
-    var formData = new FormData(form);
-    var object = Object.fromEntries(formData);
-    var json = JSON.stringify(object);
+            var controller = new AbortController();
+            var timer = setTimeout(function() { controller.abort(); }, 12000);
 
-    fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json',
-            'Accept': 'application/json'
-        },
-        body: json
-    })
-    .then(function(response) { return response.json(); })
-    .then(function(data) {
-        if (data.success) {
-            statusEl.className = 'status success';
-            statusEl.textContent = 'Your data deletion request has been submitted successfully. We will process it within 7 business days.';
-            form.reset();
-        } else {
-            statusEl.className = 'status error';
-            statusEl.textContent = 'Failed to send request: ' + (data.message || 'Unknown error. Please try again.');
-        }
-    })
-    .catch(function(error) {
-        console.error(error);
-        statusEl.className = 'status error';
-        statusEl.textContent = 'Network error. Please try again or email us directly at finai.technology.vn@gmail.com';
-    })
-    .finally(function() {
-        submitBtn.disabled = false;
-        submitBtn.textContent = 'Submit Request';
-    });
-});
+            var payloadObj = Object.fromEntries(new FormData(form));
+            payloadObj.email = email;
+            payloadObj.Details = details;
+
+            fetch('https://api.web3forms.com/submit', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify(payloadObj),
+                signal: controller.signal
+            })
+            .then(function(response) {
+                var ct = response.headers.get('content-type') || '';
+                if (!response.ok || ct.indexOf('application/json') === -1) {
+                    return { success: false, serverError: true };
+                }
+                return response.json();
+            })
+            .then(function(data) {
+                if (data && data.success) {
+                    statusEl.className = 'status success';
+                    statusEl.textContent = 'Your partial data deletion request has been submitted and will be processed within 7 business days.';
+                    form.reset();
+                } else {
+                    statusEl.className = 'status error';
+                    statusEl.textContent = 'Unable to submit request. Please try again or email finai.technology.vn@gmail.com.';
+                }
+            })
+            .catch(function() {
+                statusEl.className = 'status error';
+                statusEl.textContent = 'Network timeout or connection issue. Please email finai.technology.vn@gmail.com directly.';
+            })
+            .finally(function() {
+                clearTimeout(timer);
+                setTimeout(function() {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Submit Deletion Request';
+                }, 1000);
+            });
+        });
+    })();
 </script>
 
 </body>

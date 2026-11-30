@@ -1,215 +1,175 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="no-referrer">
     <title>Terms of Service — Office Reader</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
+        * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, sans-serif;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             line-height: 1.7;
-            color: #1a1a2e;
-            background: #f8f9fa;
-            padding: 0;
+            color: #0B1220;
+            background-color: #F8FAFC;
         }
-
-        .header {
-            background: linear-gradient(135deg, #1a73e8, #174ea6);
-            color: white;
-            padding: 48px 24px;
-            text-align: center;
+        header {
+            background-color: #0B1220;
+            color: #FFFFFF;
+            padding: 48px 24px 40px;
+            border-bottom: 3px solid #2196F3;
         }
-
-        .header h1 {
-            font-size: 2rem;
-            font-weight: 700;
+        .header-inner { max-width: 760px; margin: 0 auto; }
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            min-height: 44px;
+            color: #90CAF9;
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 600;
             margin-bottom: 8px;
+            border-radius: 6px;
         }
-
-        .header p {
-            opacity: 0.85;
-            font-size: 0.95rem;
+        .back-link:hover { text-decoration: underline; }
+        header h1 { font-size: 2rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 6px; }
+        header p { color: #CBD5E1; font-size: 0.96875rem; }
+        code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.875em;
+            background-color: #F1F5F9;
+            color: #0B1220;
+            padding: 2px 6px;
+            border-radius: 5px;
+            overflow-wrap: anywhere;
+            word-break: break-word;
         }
-
-        .container {
-            max-width: 720px;
-            margin: -32px auto 48px;
-            background: white;
+        header code {
+            background-color: rgba(144, 202, 249, 0.14);
+            color: #90CAF9;
+        }
+        main {
+            max-width: 760px;
+            margin: 32px auto 48px;
+            background-color: #FFFFFF;
+            border: 1px solid #E5E7EB;
             border-radius: 16px;
-            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
             padding: 40px 32px;
         }
-
         h2 {
-            font-size: 1.25rem;
-            color: #1a73e8;
-            margin-top: 32px;
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: #0B1220;
+            margin-top: 28px;
             margin-bottom: 12px;
             padding-bottom: 8px;
-            border-bottom: 2px solid #e8f0fe;
+            border-bottom: 1px solid #EEF0F3;
         }
-
-        h2:first-child {
-            margin-top: 0;
-        }
-
-        p,
-        li {
-            font-size: 0.95rem;
-            color: #3c4043;
-            margin-bottom: 12px;
-        }
-
-        ul,
-        ol {
-            padding-left: 24px;
-        }
-
-        li {
-            margin-bottom: 8px;
-        }
-
-        strong {
-            color: #1a1a2e;
-        }
-
-        .footer {
+        h2:first-child { margin-top: 0; }
+        p, li { font-size: 0.95rem; color: #374151; margin-bottom: 12px; }
+        ul { padding-left: 22px; margin-bottom: 12px; }
+        li { margin-bottom: 8px; }
+        strong { color: #0B1220; font-weight: 700; }
+        a { color: #1565C0; font-weight: 600; text-decoration: none; border-radius: 4px; }
+        a:hover { text-decoration: underline; }
+        a:focus-visible { outline: 2px solid #1976D2; outline-offset: 2px; }
+        header a:focus-visible { outline-color: #90CAF9; }
+        footer {
+            border-top: 1px solid #E5E7EB;
             text-align: center;
-            padding: 24px;
-            color: #80868b;
+            padding: 20px 24px 28px;
+            color: #566677;
             font-size: 0.85rem;
         }
-
-        a {
-            color: #1a73e8;
-            text-decoration: none;
+        .footer-nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 4px 16px;
+            margin-top: 6px;
         }
-
-        a:hover {
-            text-decoration: underline;
+        .footer-nav a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 44px;
+            padding: 0 4px;
         }
-
-        @media (max-width: 600px) {
-            .container {
-                margin: -16px 12px 32px;
-                padding: 24px 20px;
-            }
-
-            .header {
-                padding: 32px 16px;
-            }
-
-            .header h1 {
-                font-size: 1.5rem;
-            }
+        @media (max-width: 640px) {
+            main { margin: 20px 16px 32px; padding: 24px 20px; }
+            header { padding: 32px 16px 28px; }
+            header h1 { font-size: 1.6rem; }
         }
     </style>
 </head>
-
 <body>
 
-<div class="header">
-    <h1>📋 Terms of Service</h1>
-    <p>Office Reader — Document Viewer & PDF Tools</p>
-</div>
+<header>
+    <div class="header-inner">
+        <a class="back-link" href="../">&larr; Legal &amp; Support Center</a>
+        <h1>Terms of Service</h1>
+        <p>Office Reader (<code>com.techlead.app.office.reader.ai</code>) &middot; Effective &amp; Last Updated: November 30, 2026</p>
+    </div>
+</header>
 
-<div class="container">
-
-    <h2>1. Acceptance of Terms</h2>
-    <p><strong>Last updated:</strong> February 11, 2026</p>
-    <p>By downloading, installing, or using Office Reader ("the App"), you agree to be bound by
-        these Terms of
-        Service. If you do not agree, please do not use the App.</p>
+<main>
+    <h2>1. Acceptance of Terms &amp; Limited License</h2>
+    <p>By downloading, installing, or using Office Reader ("the App"), provided by TechLead ("we", "our", or "us"), you agree to these Terms of Service and our <a href="../privacy-policy/">Privacy Policy</a>. If you do not agree, please discontinue use and uninstall the App.</p>
+    <p>Subject to your compliance with these Terms, TechLead grants you a limited, personal, non-exclusive, non-transferable, revocable license to install and use the App on Android devices that you own or control.</p>
 
     <h2>2. Description of Service</h2>
-    <p>Office Reader is a mobile application that provides:</p>
+    <p>Office Reader is a mobile document productivity application providing:</p>
     <ul>
-        <li>Document viewing (PDF, Word, Excel, PowerPoint, EPUB, TXT, and more)</li>
-        <li>PDF tools (merge, split, convert)</li>
-        <li>Document scanning with camera</li>
-        <li>Google Drive integration for cloud file access</li>
-        <li>Text file editing and creation</li>
-    </ul>
-    <p><strong>Account is optional:</strong> All core features listed above are available without creating an account. Account registration (Sign Up / Login) is entirely optional and only required for optional social features such as profile, leaderboard, and stats sync across devices.</p>
-
-    <h2>3. User Responsibilities</h2>
-    <p>You agree to:</p>
-    <ul>
-        <li>Use the App only for lawful purposes</li>
-        <li>Not reverse engineer, decompile, or disassemble the App</li>
-        <li>Not use the App to process or distribute illegal content</li>
-        <li>Be responsible for the security of your device and files</li>
+        <li>Multi-format local document viewing (PDF, Word, Excel, PowerPoint, OpenDocument, EPUB, archives, images, code, and plain text across 100+ file extensions)</li>
+        <li>Built-in PDF utilities (camera scan to PDF, OCR text recognition, merge, split, compress, sign, annotate, page organizer, and opening password-protected PDFs — up to 3 output-producing PDF tool runs per day on the Free tier; unlimited with Pro)</li>
+        <li>Local file management and optional Google Drive file access</li>
+        <li>Optional Email/Password user accounts for profile, reading streak/XP, cross-device stats, and synced bookmarks &amp; document annotations/notes</li>
     </ul>
 
-    <h2>4. Intellectual Property</h2>
-    <p>The App, including its design, code, icons, and features, is the intellectual property of
-        TechLead. You are
-        granted a limited, non-exclusive, non-transferable license to use the App for personal
-        purposes.</p>
-
-    <h2>5. Your Content</h2>
-    <p>You retain full ownership of your documents and files. The App processes files locally on
-        your device and
-        does not claim any rights to your content. We do not access, store, or transmit your
-        documents to any
-        server.</p>
-
-    <h2>6. Google Drive Integration</h2>
-    <p>When using Google Drive features:</p>
+    <h2>3. Free Tier, Advertising &amp; Optional Pro Plans (Google Play Billing)</h2>
+    <p>Office Reader is free to download and use with advertising (Google AdMob, subject to regional privacy consent choices) and a Free-tier allowance of <strong>3 output-producing PDF tool runs per local day</strong> (resetting daily at local midnight).</p>
+    <p>We offer two optional paid Pro plans processed exclusively through <strong>Google Play Billing</strong> (no Office Reader account is required to purchase or restore; entitlements are linked to your Google Play account):</p>
     <ul>
-        <li>You authorize the App to access your Google Drive files through Google's official API
-        </li>
-        <li>Your Google account credentials are managed by Google, not by us</li>
-        <li>You can revoke access at any time through your Google account settings or the App's
-            Settings screen
-        </li>
+        <li><strong>Annual Pro Plan (Auto-Renewing Yearly Subscription):</strong> Removes all advertisements and unlocks unlimited PDF tool runs for 1 year. Your subscription automatically renews each year at the standard price shown on Google Play unless you cancel at least <strong>24 hours</strong> before the end of the current billing period. If an introductory offer is shown on Google Play, the discounted rate applies only to the first billing period and renews at the regular yearly price thereafter.</li>
+        <li><strong>Lifetime Pro (One-Time Purchase):</strong> A single, non-recurring purchase that permanently removes all advertisements and unlocks unlimited PDF tool runs for the purchasing Google Play account, with no automatic renewal.</li>
+        <li><strong>Billing, Cancellation &amp; Refunds:</strong> Local prices and applicable taxes are displayed in Google Play before you confirm payment. Pending payments unlock Pro once Google Play confirms completion. You can manage or cancel an Annual Pro subscription anytime in <strong>Google Play Store &rarr; Payments &amp; subscriptions &rarr; Subscriptions</strong>. All refunds are governed by Google Play's refund policy. <strong>Uninstalling the App or deleting your Office Reader account does not automatically cancel an active Google Play subscription.</strong></li>
     </ul>
+
+    <h2>4. Ownership of Your Documents</h2>
+    <p>You retain 100% ownership and responsibility for all documents and files you open, scan, edit, or create using the App. Document processing occurs locally on your device, and TechLead claims no ownership or license over your files.</p>
+
+    <h2>5. Acceptable Use</h2>
+    <p>You agree to use the App in compliance with applicable laws and not to:</p>
+    <ul>
+        <li>Reverse engineer, tamper with, or circumvent security, billing, consent, or ad-serving controls in the App</li>
+        <li>Use the PDF security or editing tools on documents you are not legally authorized to modify</li>
+        <li>Abuse optional cloud/account endpoints or submit automated spam requests</li>
+    </ul>
+
+    <h2>6. Account Management &amp; Termination</h2>
+    <p>Account registration is optional. If you create an account, you may delete it permanently at any time inside the App (<strong>Profile &rarr; Delete Account</strong>) or via our <a href="../delete-account/">Self-Service Account Deletion Page</a>. Deleting your Office Reader account does not cancel any active Google Play Pro subscription, which must be managed through Google Play. We may suspend or terminate optional accounts that violate these Terms.</p>
 
     <h2>7. Disclaimer of Warranties</h2>
-    <p>The App is provided "AS IS" without warranty of any kind. We do not guarantee that:</p>
-    <ul>
-        <li>The App will be error-free or uninterrupted</li>
-        <li>All file formats will render perfectly</li>
-        <li>Data will not be lost due to device issues</li>
-    </ul>
-    <p>We recommend maintaining backups of important documents.</p>
+    <p>The App is provided on an "AS IS" and "AS AVAILABLE" basis without warranties of any kind, express or implied. Complex third-party office layouts, encrypted files, or damaged archives may not render identically to desktop authoring suites. Always keep backups of critical documents before performing destructive file edits, merges, or deletions.</p>
 
     <h2>8. Limitation of Liability</h2>
-    <p>To the maximum extent permitted by law, TechLead shall not be liable for any indirect,
-        incidental, special,
-        or consequential damages arising from the use of the App, including but not limited to data
-        loss, file
-        corruption, or device issues.</p>
+    <p>To the fullest extent permitted by applicable law, TechLead shall not be liable for any indirect, incidental, consequential, or special damages, including loss of data, business interruption, or file corruption arising out of or related to your use of the App.</p>
 
-    <h2>9. Changes to Terms</h2>
-    <p>We reserve the right to modify these Terms at any time. Changes will be effective upon
-        posting on this page.
-        Continued use of the App after changes constitutes acceptance of the updated Terms.</p>
+    <h2>9. Changes, Governing Law &amp; Contact</h2>
+    <p>We may update these Terms from time to time to reflect product, billing, or legal changes; revised Terms take effect when posted on this page with an updated effective date. These Terms are governed by the laws of Vietnam, without prejudice to mandatory consumer protection laws in your country of residence. Questions may be directed to <a href="mailto:finai.technology.vn@gmail.com">finai.technology.vn@gmail.com</a> or our <a href="../contact/">Contact Support</a> page.</p>
+</main>
 
-    <h2>10. Governing Law</h2>
-    <p>These Terms shall be governed by and construed in accordance with the laws of Vietnam,
-        without regard to its
-        conflict of law provisions.</p>
-
-    <h2>11. Contact Us</h2>
-    <p>If you have questions about these Terms, please contact us at:</p>
-    <p>📧 Email: <a href="mailto:finai.technology.vn@gmail.com">finai.technology.vn@gmail.com</a>
-    </p>
-
-</div>
-
-<div class="footer">
-    <p>© 2026 TechLead. All rights reserved.</p>
-    <p style="margin-top: 8px;"><a href="../privacy-policy/">Privacy Policy</a></p>
-</div>
+<footer>
+    <p>&copy; 2026 TechLead. All rights reserved.</p>
+    <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="../privacy-policy/">Privacy Policy</a>
+        <a href="../delete-account/">Delete Account</a>
+        <a href="../data-deletion-request/">Data Deletion Request</a>
+        <a href="../contact/">Contact Support</a>
+    </nav>
+</footer>
 
 </body>
-
 </html>

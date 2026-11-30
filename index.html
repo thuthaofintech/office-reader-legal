@@ -1,84 +1,236 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Office Reader — Legal</title>
+    <meta name="referrer" content="no-referrer">
+    <title>Legal &amp; Support Center — Office Reader</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
+        * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, sans-serif;
-            display: flex;
-            justify-content: center;
-            align-items: center;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #F8FAFC;
+            color: #0B1220;
+            line-height: 1.6;
             min-height: 100vh;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-        }
-
-        .card {
-            background: rgba(255, 255, 255, 0.12);
-            backdrop-filter: blur(20px);
-            border-radius: 24px;
-            padding: 48px;
-            text-align: center;
-            max-width: 400px;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
-        }
-
-        h1 {
-            font-size: 2rem;
-            margin-bottom: 8px;
-        }
-
-        .subtitle {
-            opacity: 0.8;
-            margin-bottom: 32px;
-            font-size: 0.95rem;
-        }
-
-        .links {
             display: flex;
             flex-direction: column;
-            gap: 16px;
         }
-
-        a {
-            display: block;
-            padding: 14px 24px;
-            background: rgba(255, 255, 255, 0.2);
-            color: white;
+        header {
+            background-color: #0B1220;
+            color: #F1F5F9;
+            padding: 48px 24px 40px;
+            border-bottom: 3px solid #2196F3;
+        }
+        .header-inner {
+            max-width: 680px;
+            margin: 0 auto;
+        }
+        .brand-eyebrow {
+            font-size: 0.8125rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #90CAF9;
+            margin-bottom: 8px;
+        }
+        h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: #FFFFFF;
+            margin-bottom: 8px;
+        }
+        .subtitle {
+            font-size: 1rem;
+            color: #CBD5E1;
+        }
+        .pkg-id {
+            display: inline-block;
+            margin-top: 8px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.8125rem;
+            background-color: rgba(144, 202, 249, 0.14);
+            color: #90CAF9;
+            padding: 2px 8px;
+            border-radius: 5px;
+            overflow-wrap: anywhere;
+        }
+        main {
+            flex: 1;
+            max-width: 680px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 32px 24px 48px;
+        }
+        .section-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #566677;
+            margin-bottom: 12px;
+        }
+        .nav-list {
+            background-color: #FFFFFF;
+            border: 1px solid #E5E7EB;
+            border-radius: 14px;
+            overflow: hidden;
+            margin-bottom: 32px;
+        }
+        .nav-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 56px;
+            padding: 14px 20px;
+            color: #0B1220;
             text-decoration: none;
-            border-radius: 12px;
+            border-bottom: 1px solid #EEF0F3;
+            transition: background-color 0.15s ease;
+        }
+        .nav-item:last-child { border-bottom: none; }
+        .nav-item:hover, .nav-item:focus-visible {
+            background-color: #EEF4FB;
+            outline: none;
+        }
+        .nav-item:focus-visible {
+            box-shadow: inset 0 0 0 2px #1976D2;
+        }
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .nav-icon {
+            width: 20px;
+            height: 20px;
+            color: #1976D2;
+            flex-shrink: 0;
+        }
+        .nav-icon-danger { color: #C62828; }
+        .nav-title {
+            font-size: 0.96875rem;
+            font-weight: 700;
+            color: #0B1220;
+            display: block;
+        }
+        .nav-desc {
+            font-size: 0.84375rem;
+            color: #566677;
+            display: block;
+            margin-top: 2px;
+        }
+        .chevron {
+            width: 18px;
+            height: 18px;
+            color: #566677;
+            flex-shrink: 0;
+        }
+        footer {
+            border-top: 1px solid #E5E7EB;
+            padding: 20px 24px 28px;
+            text-align: center;
+            font-size: 0.84375rem;
+            color: #566677;
+        }
+        footer a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 44px;
+            padding: 0 4px;
+            color: #1565C0;
             font-weight: 600;
-            transition: all 0.2s ease;
+            text-decoration: none;
+            border-radius: 4px;
         }
-
-        a:hover {
-            background: rgba(255, 255, 255, 0.35);
-            transform: translateY(-2px);
-        }
+        footer a:hover { text-decoration: underline; }
+        footer a:focus-visible { outline: 2px solid #1976D2; outline-offset: 2px; }
     </style>
 </head>
-
 <body>
-<div class="card">
-    <h1>📄 Office Reader</h1>
-    <p class="subtitle">Document Viewer & PDF Tools</p>
-    <div class="links">
-        <a href="privacy-policy/">🔒 Privacy Policy</a>
-        <a href="terms/">📋 Terms of Service</a>
-        <a href="delete-account/">🗑️ Delete Account</a>
-        <a href="data-deletion-request/">📝 Data Deletion Request</a>
-        <a href="contact/">📧 Contact Us</a>
+<header>
+    <div class="header-inner">
+        <p class="brand-eyebrow">TechLead &middot; Official Legal Portal</p>
+        <h1>Office Reader</h1>
+        <p class="subtitle">Document Viewer, PDF Toolkit &amp; Scanner for Android</p>
+        <span class="pkg-id">com.techlead.app.office.reader.ai</span>
     </div>
-</div>
-</body>
+</header>
+<main>
+    <p class="section-label">Policies &amp; Terms</p>
+    <nav class="nav-list" aria-label="Legal documents">
+        <a class="nav-item" href="privacy-policy/">
+            <span class="nav-left">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                </svg>
+                <span>
+                    <span class="nav-title">Privacy Policy</span>
+                    <span class="nav-desc">On-device document processing, advertising (AdMob), Play Billing, analytics &amp; UMP consent</span>
+                </span>
+            </span>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+        </a>
+        <a class="nav-item" href="terms/">
+            <span class="nav-left">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/>
+                </svg>
+                <span>
+                    <span class="nav-title">Terms of Service</span>
+                    <span class="nav-desc">License grant, Free tier &amp; Pro plans (Annual / Lifetime), billing &amp; user responsibilities</span>
+                </span>
+            </span>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+        </a>
+    </nav>
 
+    <p class="section-label">Account, Privacy Controls &amp; Support</p>
+    <nav class="nav-list" aria-label="Account and data controls">
+        <a class="nav-item" href="delete-account/">
+            <span class="nav-left">
+                <svg class="nav-icon nav-icon-danger" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/>
+                </svg>
+                <span>
+                    <span class="nav-title">Delete Account (Instant Self-Service)</span>
+                    <span class="nav-desc">Permanently erase optional Supabase account, profile, synced bookmarks/annotations, and stats</span>
+                </span>
+            </span>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+        </a>
+        <a class="nav-item" href="data-deletion-request/">
+            <span class="nav-left">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                </svg>
+                <span>
+                    <span class="nav-title">Data Deletion Request</span>
+                    <span class="nav-desc">Request removal of specific profile, synced bookmarks/annotations, leaderboard, or diagnostic records</span>
+                </span>
+            </span>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+        </a>
+        <a class="nav-item" href="contact/">
+            <span class="nav-left">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
+                </svg>
+                <span>
+                    <span class="nav-title">Contact Support</span>
+                    <span class="nav-desc">Direct email assistance at finai.technology.vn@gmail.com</span>
+                </span>
+            </span>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+        </a>
+    </nav>
+</main>
+<footer>
+    <p>&copy; 2026 TechLead. All rights reserved. &middot; <a href="https://FinAITechnology.github.io/app-ads.txt" target="_blank" rel="noopener noreferrer">app-ads.txt</a></p>
+</footer>
+</body>
 </html>

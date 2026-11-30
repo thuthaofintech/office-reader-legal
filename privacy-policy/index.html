@@ -3,222 +3,292 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="no-referrer">
     <title>Privacy Policy — Office Reader</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, sans-serif;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             line-height: 1.7;
-            color: #1a1a2e;
-            background: #f8f9fa;
-            padding: 0;
+            color: #0B1220;
+            background-color: #F8FAFC;
         }
-        .header {
-            background: linear-gradient(135deg, #1a73e8, #174ea6);
-            color: white;
-            padding: 48px 24px;
-            text-align: center;
+        header {
+            background-color: #0B1220;
+            color: #FFFFFF;
+            padding: 48px 24px 40px;
+            border-bottom: 3px solid #2196F3;
         }
-        .header h1 { font-size: 2rem; font-weight: 700; margin-bottom: 8px; }
-        .header p { opacity: 0.85; font-size: 0.95rem; }
-        .container {
-            max-width: 720px;
-            margin: -32px auto 48px;
-            background: white;
+        .header-inner {
+            max-width: 760px;
+            margin: 0 auto;
+        }
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            min-height: 44px;
+            color: #90CAF9;
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            border-radius: 6px;
+        }
+        .back-link:hover { text-decoration: underline; }
+        header h1 { font-size: 2rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 6px; }
+        header p { color: #CBD5E1; font-size: 0.96875rem; }
+        code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.875em;
+            background-color: #F1F5F9;
+            color: #0B1220;
+            padding: 2px 6px;
+            border-radius: 5px;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+        }
+        header code {
+            background-color: rgba(144, 202, 249, 0.14);
+            color: #90CAF9;
+        }
+        main {
+            max-width: 760px;
+            margin: 32px auto 48px;
+            background-color: #FFFFFF;
+            border: 1px solid #E5E7EB;
             border-radius: 16px;
-            box-shadow: 0 4px 24px rgba(0,0,0,0.08);
             padding: 40px 32px;
         }
         h2 {
             font-size: 1.25rem;
-            color: #1a73e8;
+            font-weight: 800;
+            color: #0B1220;
             margin-top: 32px;
             margin-bottom: 12px;
             padding-bottom: 8px;
-            border-bottom: 2px solid #e8f0fe;
+            border-bottom: 1px solid #EEF0F3;
         }
         h2:first-child { margin-top: 0; }
-        p, li { font-size: 0.95rem; color: #3c4043; margin-bottom: 12px; }
-        ul { padding-left: 24px; }
+        p, li { font-size: 0.95rem; color: #374151; margin-bottom: 12px; }
+        ul { padding-left: 22px; margin-bottom: 12px; }
         li { margin-bottom: 8px; }
-        strong { color: #1a1a2e; }
-        .highlight {
-            background: #e8f5e9;
-            border-left: 4px solid #34a853;
+        strong { color: #0B1220; font-weight: 700; }
+        .callout {
+            background-color: #EEF4FB;
+            border-left: 4px solid #1976D2;
             padding: 16px 20px;
-            border-radius: 8px;
+            border-radius: 0 10px 10px 0;
             margin: 20px 0;
         }
-        .highlight p { margin-bottom: 0; color: #1b5e20; }
-        .footer {
+        .callout p { margin-bottom: 0; color: #0B1220; font-size: 0.925rem; }
+        .callout-green {
+            background-color: #E8F5E9;
+            border-left-color: #2E7D32;
+        }
+        a { color: #1565C0; font-weight: 600; text-decoration: none; border-radius: 4px; }
+        a:hover { text-decoration: underline; }
+        a:focus-visible { outline: 2px solid #1976D2; outline-offset: 2px; }
+        header a:focus-visible { outline-color: #90CAF9; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0 24px;
+            font-size: 0.9rem;
+        }
+        th, td {
+            text-align: left;
+            padding: 12px 14px;
+            border-bottom: 1px solid #EEF0F3;
+            color: #374151;
+            vertical-align: top;
+        }
+        th {
+            background-color: #F8FAFC;
+            color: #0B1220;
+            font-weight: 700;
+        }
+        footer {
+            border-top: 1px solid #E5E7EB;
             text-align: center;
-            padding: 24px;
-            color: #80868b;
+            padding: 20px 24px 28px;
+            color: #566677;
             font-size: 0.85rem;
         }
-        a { color: #1a73e8; text-decoration: none; }
-        a:hover { text-decoration: underline; }
-        @media (max-width: 600px) {
-            .container { margin: -16px 12px 32px; padding: 24px 20px; }
-            .header { padding: 32px 16px; }
-            .header h1 { font-size: 1.5rem; }
+        .footer-nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 4px 16px;
+            margin-top: 6px;
+        }
+        .footer-nav a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 44px;
+            padding: 0 4px;
+        }
+        @media (max-width: 640px) {
+            main { margin: 20px 16px 32px; padding: 24px 20px; }
+            header { padding: 32px 16px 28px; }
+            header h1 { font-size: 1.6rem; }
+            table, thead, tbody, th, td, tr { display: block; }
+            thead { display: none; }
+            tr { border: 1px solid #EEF0F3; border-radius: 10px; margin-bottom: 12px; padding: 8px 0; }
+            td { border: none; padding: 6px 14px; }
+            td::before {
+                content: attr(data-label);
+                display: block;
+                font-size: 0.72rem;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 0.05em;
+                color: #566677;
+                margin-bottom: 2px;
+            }
         }
     </style>
 </head>
 <body>
 
-<div class="header">
-    <h1>🔒 Privacy Policy</h1>
-    <p>Office Reader — Document Viewer & PDF Tools</p>
-</div>
+<header>
+    <div class="header-inner">
+        <a class="back-link" href="../">&larr; Legal &amp; Support Center</a>
+        <h1>Privacy Policy</h1>
+        <p>Office Reader (<code>com.techlead.app.office.reader.ai</code>) &middot; Effective &amp; Last Updated: November 30, 2026</p>
+    </div>
+</header>
 
-<div class="container">
+<main>
+    <h2>1. Overview</h2>
+    <p>TechLead ("we", "our", or "us") operates the <strong>Office Reader</strong> mobile application ("the App"). Office Reader is a free-to-download productivity application supported by third-party advertisements (Google AdMob, subject to your regional privacy consent choices and server-side rollout configuration), with optional Email/Password account sync and optional Pro upgrades (Annual Pro Plan subscription or Lifetime Pro one-time purchase) processed through Google Play Billing. This Privacy Policy explains what information is collected, how it is used, which third-party SDKs process it, and how you control or delete your data.</p>
 
-    <h2>Overview</h2>
-    <p><strong>Last updated:</strong> March 15, 2026</p>
-    <p>TechLead ("we", "our", or "us") built the Office Reader app as a Free app. This page is used
-        to inform visitors regarding our policies with the collection, use, and disclosure of
-        Personal Information.</p>
-
-    <div class="highlight">
-        <p>🛡️ <strong>Your privacy matters.</strong> Office Reader processes all documents locally
-            on your device. We do not upload, store, or have access to your files.</p>
+    <div class="callout callout-green">
+        <p><strong>Local Document Privacy Guarantee:</strong> Office Reader opens, renders, scans, converts, and edits your documents locally on your device. We never upload, read, index, or sell the contents or raw filenames of your local documents.</p>
     </div>
 
-    <div class="highlight">
-        <p>👤 <strong>Account is entirely optional.</strong> You can use all core features of Office Reader — including document viewing, PDF tools, scanning, and file management — without creating an account. Account registration (Sign Up / Login) is only needed if you want optional features like profile, leaderboard, and stats sync across devices.</p>
+    <div class="callout">
+        <p><strong>Account Creation Is Optional:</strong> All core document viewing, PDF tools, OCR scanning, local file management, and Pro purchases/restores work without creating an Office Reader account. Creating an account is only needed if you choose optional profile, reading streak/XP, cross-device stats, or synced bookmarks and document annotations/notes.</p>
     </div>
 
-    <h2>Information We Collect</h2>
-    <p>We collect minimal data to improve app performance and stability:</p>
+    <h2>2. Information We Collect &amp; Process</h2>
     <ul>
-        <li><strong>Account information (optional):</strong> If you <em>choose</em> to create an account (Sign Up), we
-            collect your email, display name, and optional profile photo. This data is stored on
-            Supabase for sign-in, profile sync, and features like leaderboard. <strong>Account creation is
-            entirely optional</strong> — all core features (document viewing, PDF tools, scanning, file management) work fully without an account. You only need an account for optional social features (profile, leaderboard, stats sync).
-        </li>
-        <li><strong>Analytics data:</strong> Anonymous usage statistics such as which features are
-            used, screen views, and app interactions (via Firebase Analytics)
-        </li>
-        <li><strong>Crash reports:</strong> Technical crash data including device model, OS version,
-            and stack traces to fix bugs (via Firebase Crashlytics)
-        </li>
-        <li><strong>Device identifiers:</strong> Anonymous device IDs for analytics and push
-            notification delivery (via Firebase Cloud Messaging)
-        </li>
+        <li><strong>Local Document Files (On-Device Only):</strong> Accessed only on your device when you open, scan, or manage files. Full document files stay on your device and are never transmitted to our servers.</li>
+        <li><strong>Advertising Data (Google AdMob):</strong> For free-tier users (subject to your regional consent choices and server-side rollout configuration), Google AdMob (Google Mobile Ads SDK) may automatically collect and share your <strong>Google Advertising ID</strong> (<code>AD_ID</code>, when permitted), coarse IP-derived approximate location, device/network technical attributes, crash/diagnostic telemetry, and ad impression/click interactions for ad delivery, frequency capping, measurement, and fraud prevention. Pro users do not see ads.</li>
+        <li><strong>In-App Purchases &amp; Purchase History (Google Play Billing):</strong> If you purchase or restore an optional Pro upgrade (Annual Pro Plan subscription or Lifetime Pro one-time purchase), Google Play Billing processes your transaction and provides the App with purchase status, product identifiers, and purchase tokens solely to verify, acknowledge, restore, and maintain your Pro entitlement (ad-free access and unlimited PDF tool runs). We cache your active Pro entitlement locally on your device, and Firebase Analytics may record standard purchase-funnel events. We never receive or store your payment card or bank details.</li>
+        <li><strong>Usage Analytics &amp; Platform User IDs (Firebase Analytics):</strong> Pseudonymous app interaction events (such as screen views, sanitized file-format categories, and feature usage), Firebase App Instance / Installation <strong>User IDs</strong>, IP-derived coarse country/region, and device properties (OS version, device class, app/device language) to improve stability and usability.</li>
+        <li><strong>Crash &amp; Performance Diagnostics (Firebase Crashlytics &amp; Performance):</strong> Stack traces, ANR/OOM memory diagnostics, startup metrics, and sanitized error context to detect and fix crashes. Local file paths and personal identifiers in exception messages are scrubbed before transmission.</li>
+        <li><strong>Push Notification Identifiers (Firebase Cloud Messaging):</strong> Device registration tokens used solely to deliver opt-in notifications on Android.</li>
+        <li><strong>Anonymous Guest Sessions, Anti-Abuse Attestation &amp; Voluntary Feedback (Supabase &amp; Google Play Integrity):</strong> To support guest reading streaks/XP and voluntary in-app ratings or bug reports without requiring email registration, the App may establish an anonymous guest session with a Supabase anonymous <strong>User ID</strong> and verify device authenticity via the <strong>Google Play Integrity API</strong>, transmitting technical metadata (<code>app_version</code>, <code>device_model</code>, <code>os_version</code>, <code>api_level</code>, <code>locale</code>) alongside any rating or bug-report text you voluntarily submit. If you submit an inquiry via our web <a href="../contact/">Contact Support</a> or <a href="../data-deletion-request/">Partial Data Deletion</a> forms, your submitted fields (name, email, category, and message) are securely relayed to our support inbox via <strong>Web3Forms</strong>.</li>
+        <li><strong>Optional Signed-In Account &amp; Cloud Sync (Supabase):</strong> Only if you voluntarily register or sign in with an <strong>Email and Password</strong> account, we store your Supabase <strong>User ID</strong>, email address, display name, optional avatar image, gamification stats (XP, reading streak, leaderboard progress), and <strong>synced bookmarks &amp; document annotations/highlights/notes</strong> (<code>user_bookmarks</code> and <code>user_annotations</code>: bookmark titles, user-entered note/highlight text, highlight colors, page/locator positions, and an anonymized SHA-256 document hash <code>doc_key</code> — never your raw document files) on Supabase. Passwords are cryptographically hashed by Supabase Auth and are never visible to us.</li>
     </ul>
 
-    <h2>Information We Do NOT Collect</h2>
+    <h2>3. Information We Never Collect</h2>
     <ul>
-        <li>❌ Your documents, files, or their contents</li>
-        <li>❌ Personal information — <em>unless you voluntarily create an optional account</em> (then we collect email, name, avatar)</li>
-        <li>❌ Location data</li>
-        <li>❌ Contacts or call logs</li>
-        <li>❌ Browsing history</li>
-        <li>❌ Financial information</li>
+        <li>Full local document files, spreadsheets, slides, or scanned PDF pages stored on your device</li>
+        <li>Raw document filenames or local folder paths in analytics or crash events</li>
+        <li>Precise GPS location, contacts, call logs, SMS, or stored audio/voice recordings (voice dictation uses Android's built-in speech recognizer only when you tap the microphone action)</li>
+        <li>Payment card or bank account details (all optional Pro upgrades are processed directly by Google Play Billing)</li>
     </ul>
 
-    <h2>Permissions</h2>
-    <p>Office Reader requests the following permissions:</p>
+    <h2>4. Advertising, Consent &amp; Regional Privacy Rights (GDPR / EEA / UK / CCPA-CPRA)</h2>
+    <p>We respect regional privacy laws including the GDPR, UK GDPR, and CCPA/CPRA:</p>
     <ul>
-        <li><strong>Storage Access:</strong> To scan, open, and manage documents on your device.
-            Files are processed entirely on-device and never uploaded.
-        </li>
-        <li><strong>Camera:</strong> For the document scanner feature. Photos are processed locally
-            and saved only to your device storage.
-        </li>
-        <li><strong>Internet:</strong> For Google Drive integration, crash reporting, analytics, and
-            checking for app updates.
-        </li>
-        <li><strong>Notifications:</strong> To send you update notifications (opt-in on Android
-            13+).
-        </li>
+        <li><strong>Consent Mode v2 &amp; User Messaging Platform (UMP):</strong> Advertising storage, ad user data, and ad personalization flags default to denied at launch. For users in the European Economic Area (EEA), the UK, and other applicable regions, we present Google's certified User Messaging Platform (TCF v2) consent dialog before loading personalized or non-personalized ads. Pseudonymous launch analytics may initialize briefly before UMP resolves and are immediately set to denied if you decline analytics in the consent dialog; if advertising consent is declined in the EEA/UK, ad containers remain disabled and no ad requests are made.</li>
+        <li><strong>Manage Consent Anytime:</strong> In regions where GDPR/EEA/UK consent applies, you can review or withdraw your privacy and ad consent preferences at any time inside the App under <strong>Settings &rarr; Data &amp; privacy &rarr; Privacy options</strong>.</li>
+        <li><strong>Android Advertising ID Controls:</strong> On any Android device, you can reset or delete your Advertising ID at any time via <strong>Android Settings &rarr; Security &amp; privacy &rarr; Privacy &rarr; Ads</strong>.</li>
+        <li><strong>Your Privacy Rights (GDPR / UK GDPR &amp; CCPA/CPRA):</strong> Depending on your jurisdiction, you have the right to access, correct, export, or request deletion of your personal data, withdraw consent at any time, opt out of cross-context behavioral advertising ("sharing" under CCPA/CPRA) via your Android Ads settings or by upgrading to Pro, and lodge a complaint with a supervisory authority. We will never discriminate against you for exercising your privacy rights. Contact <a href="mailto:finai.technology.vn@gmail.com">finai.technology.vn@gmail.com</a> to exercise any of these rights.</li>
     </ul>
 
-    <h2>Google Drive</h2>
-    <p>When you connect your Google Drive account:</p>
+    <h2>5. Device Permissions</h2>
     <ul>
-        <li>We use Google's official API to access your Drive files</li>
-        <li>Authentication is handled directly by Google Sign-In</li>
-        <li>We only access files you explicitly choose to open</li>
-        <li>We do not store your Google credentials</li>
-        <li>You can disconnect your account at any time from the Settings screen</li>
+        <li><strong>Storage / All Files Access (<code>MANAGE_EXTERNAL_STORAGE</code> / Media):</strong> Used strictly on-device so you can browse folders, search documents, and save edited/merged/scanned PDFs directly in your local storage.</li>
+        <li><strong>Camera:</strong> Used only when you launch the Document Scanner to capture paper pages into PDF on your device.</li>
+        <li><strong>Microphone (<code>android.permission.RECORD_AUDIO</code>):</strong> Optional permission requested only when you tap the voice dictation / speech-to-text action via Android's built-in speech recognizer. We never record background audio or upload voice recordings to our servers.</li>
+        <li><strong>Internet &amp; Network State:</strong> Required for optional Google Drive access, optional Supabase sync, Google Play Billing, anti-abuse attestation, crash/analytics reporting, and serving ads via Google AdMob. Local files continue to open 100% offline.</li>
+        <li><strong>Advertising ID (<code>com.google.android.gms.permission.AD_ID</code>):</strong> Declared in the application manifest because the App includes the Google Mobile Ads SDK. Used for ad frequency capping, attribution, fraud prevention, and (where consented) ad personalization. Where your consent settings allow ad storage, Google Analytics for Firebase may also read it.</li>
+        <li><strong>Post Notifications (Android 13+):</strong> Optional permission requested only for user-initiated reminders or updates.</li>
     </ul>
 
-    <h2>Third-Party Services</h2>
-    <p>We use the following third-party services that may collect data:</p>
+    <h2>6. Google Drive Integration (Optional)</h2>
+    <p>If you choose to connect Google Drive from the in-app Cloud screen, authentication happens directly with Google via official Google APIs. We never receive or store your Google password, only access Drive files you explicitly choose to view or download, and immediately clear local Drive session tokens and account credentials when you disconnect Google Drive in the Cloud screen or delete your Office Reader account. You can also revoke Office Reader's Google Drive access at any time from your Google Account third-party access settings.</p>
+
+    <h2>7. Third-Party Service Providers</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Service</th>
+                <th>Provider</th>
+                <th>Purpose</th>
+                <th>Privacy Policy</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td data-label="Service"><strong>Google AdMob</strong></td>
+                <td data-label="Provider">Google LLC</td>
+                <td data-label="Purpose">Ad delivery, measurement &amp; fraud prevention</td>
+                <td data-label="Privacy Policy"><a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">Google Ads Policy</a></td>
+            </tr>
+            <tr>
+                <td data-label="Service"><strong>Google UMP</strong></td>
+                <td data-label="Provider">Google LLC</td>
+                <td data-label="Purpose">GDPR / TCF v2 user consent management</td>
+                <td data-label="Privacy Policy"><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy</a></td>
+            </tr>
+            <tr>
+                <td data-label="Service"><strong>Firebase Analytics, Crashlytics, Performance, Remote Config &amp; FCM</strong></td>
+                <td data-label="Provider">Google LLC</td>
+                <td data-label="Purpose">Usage analytics, crash/ANR diagnostics, remote feature configuration &amp; push tokens</td>
+                <td data-label="Privacy Policy"><a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener noreferrer">Firebase Privacy</a></td>
+            </tr>
+            <tr>
+                <td data-label="Service"><strong>Google Play Services, Play Billing, Play Integrity &amp; Drive API</strong></td>
+                <td data-label="Provider">Google LLC</td>
+                <td data-label="Purpose">Platform services, Pro in-app purchases/subscriptions, anti-abuse attestation &amp; optional Drive sync</td>
+                <td data-label="Privacy Policy"><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy</a></td>
+            </tr>
+            <tr>
+                <td data-label="Service"><strong>Supabase</strong></td>
+                <td data-label="Provider">Supabase, Inc.</td>
+                <td data-label="Purpose">Optional Email/Password account auth, guest/account XP &amp; streak stats, synced bookmarks/annotations &amp; in-app feedback</td>
+                <td data-label="Privacy Policy"><a href="https://supabase.com/privacy" target="_blank" rel="noopener noreferrer">Supabase Privacy</a></td>
+            </tr>
+            <tr>
+                <td data-label="Service"><strong>Web3Forms</strong></td>
+                <td data-label="Provider">Web3Forms</td>
+                <td data-label="Purpose">Relaying user-submitted web Contact Support &amp; Partial Data Deletion forms</td>
+                <td data-label="Privacy Policy"><a href="https://web3forms.com/privacy" target="_blank" rel="noopener noreferrer">Web3Forms Privacy</a></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2 id="data-deletion">8. Data Retention &amp; Instant Account Deletion</h2>
+    <p>All network traffic uses TLS/HTTPS encryption in transit. We retain optional Supabase account records only until you delete your account or request removal; partial deletion requests are fulfilled within <strong>7 business days</strong>. Pseudonymous analytics, crash logs, and advertising diagnostics follow Google Firebase and Google AdMob standard retention policies. You have full control over your data:</p>
     <ul>
-        <li><a href="https://supabase.com/privacy" target="_blank">Supabase</a> — Account
-            authentication and profile data (email, display name, avatar) only if you choose to create an optional account
-        </li>
-        <li><a href="https://firebase.google.com/support/privacy" target="_blank">Firebase
-            Analytics</a> — Usage analytics
-        </li>
-        <li><a href="https://firebase.google.com/support/privacy" target="_blank">Firebase
-            Crashlytics</a> — Crash reporting
-        </li>
-        <li><a href="https://firebase.google.com/support/privacy" target="_blank">Firebase Cloud
-            Messaging</a> — Push notifications
-        </li>
-        <li><a href="https://policies.google.com/privacy" target="_blank">Google Play Services</a> —
-            Core Google services
-        </li>
-        <li><a href="https://policies.google.com/privacy" target="_blank">Google Drive API</a> —
-            Cloud file access
-        </li>
+        <li><strong>Instant Self-Service Account Deletion:</strong> Delete your optional account and permanently erase all associated server records (profile, avatar, XP, streak, leaderboard entries, synced bookmarks, document annotations/notes, and account-linked feedback records) immediately inside the App (<strong>Profile &rarr; Delete Account</strong>) or on the web via our <a href="../delete-account/">Self-Service Account Deletion Page</a> (sign in with your account email and password). Deletion is immediate and irreversible. <strong>Note:</strong> Deleting your Office Reader account does <em>not</em> automatically cancel an active Annual Pro subscription — manage or cancel subscriptions directly in <strong>Google Play Store &rarr; Payments &amp; subscriptions &rarr; Subscriptions</strong>.</li>
+        <li><strong>Partial Data Deletion:</strong> Request removal of specific records (such as synced bookmarks/annotations, activity stats, or feedback entries) without deleting your account via our <a href="../data-deletion-request/">Partial Data Deletion Form</a> or by emailing <a href="mailto:finai.technology.vn@gmail.com">finai.technology.vn@gmail.com</a>.</li>
+        <li><strong>Local Data:</strong> Clear cached thumbnails and temporary previews in <strong>Settings &rarr; Data &amp; privacy &rarr; Clear cache</strong>, remove saved PDF passwords in <strong>Settings &rarr; Data &amp; privacy &rarr; Forget saved passwords</strong>, or erase all local reading history, bookmarks, annotations, and app data via <strong>Android Settings &rarr; Apps &rarr; Office Reader &rarr; Storage &rarr; Clear storage</strong>.</li>
     </ul>
 
-    <h2>GDPR Compliance</h2>
-    <p>For users in the European Economic Area (EEA):</p>
-    <ul>
-        <li>We request consent before collecting analytics data using Google's User Messaging
-            Platform (UMP)
-        </li>
-        <li>You can change your consent preferences at any time</li>
-        <li>You can request deletion of your analytics data by contacting us</li>
-    </ul>
+    <h2>9. Children's Privacy</h2>
+    <p>Office Reader is a general-audience productivity utility and is not directed to children under 13 (or the minimum age of digital consent in your country, up to 16 in the EEA). We do not knowingly collect personal information from children below this age. If you believe a child has created an optional account, contact us and we will delete the record promptly.</p>
 
-    <h2>Data Security</h2>
-    <ul>
-        <li>All network connections use HTTPS encryption</li>
-        <li>Documents are processed locally — never transmitted to our servers</li>
-        <li>If you create an optional account, your data (email, profile) is stored on Supabase; passwords are hashed</li>
-        <li>You can delete your account and all associated data at any time from the app (Profile &gt; Delete Account) or via our <a href="../delete-account/">account deletion page</a></li>
-    </ul>
+    <h2>10. Changes &amp; Contact</h2>
+    <p>We may update this Privacy Policy to reflect product, SDK, or regulatory updates; any revision will be published on this page with an updated effective date. For privacy questions or data requests, contact TechLead at <a href="mailto:finai.technology.vn@gmail.com">finai.technology.vn@gmail.com</a> or visit our <a href="../contact/">Contact Support</a> page.</p>
+</main>
 
-    <h2 id="data-deletion">Your Data Rights</h2>
-    <p>You have the right to manage and delete your data:</p>
-    <ul>
-        <li><strong>Delete account &amp; all data:</strong> You can permanently delete your account and all associated data (profile, stats, avatar, leaderboard progress) directly from the app (Profile → Delete Account) or via our <a href="../delete-account/">self-service account deletion page</a>.</li>
-        <li><strong>Clear local cache:</strong> You can clear cached data at any time from the app (Settings → Clear Cache) without deleting your account.</li>
-        <li><strong>Request partial data deletion:</strong> You have the right to request deletion of specific data without deleting your entire account by contacting us at <a href="mailto:finai.technology.vn@gmail.com">finai.technology.vn@gmail.com</a>.</li>
-        <li><strong>Data portability:</strong> You can request a copy of your personal data by contacting us.</li>
-    </ul>
-    <div class="highlight">
-        <p>🗑️ <strong>Data deletion is immediate and irreversible.</strong> Once you delete your account, all your data is permanently removed from our servers and cannot be recovered.</p>
-    </div>
-
-    <h2>Children's Privacy</h2>
-    <p>Office Reader does not target children under 13. We do not knowingly collect personal
-        information from children. If you believe your child has provided us with personal data,
-        please contact us to have it removed.</p>
-
-    <h2>Changes to This Policy</h2>
-    <p>We may update this Privacy Policy from time to time. Changes will be posted on this page with
-        an updated revision date. Continued use of the app after changes constitutes acceptance of
-        the updated policy.</p>
-
-    <h2>Contact Us</h2>
-    <p>If you have questions about this Privacy Policy, please contact us at:</p>
-    <p>📧 Email: <a href="mailto:finai.technology.vn@gmail.com">finai.technology.vn@gmail.com</a>
-    </p>
-
-</div>
-
-<div class="footer">
-    <p>© 2026 TechLead. All rights reserved.</p>
-    <p style="margin-top: 8px;"><a href="../terms/">Terms of Service</a></p>
-</div>
+<footer>
+    <p>&copy; 2026 TechLead. All rights reserved.</p>
+    <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="../terms/">Terms of Service</a>
+        <a href="../delete-account/">Delete Account</a>
+        <a href="../data-deletion-request/">Data Deletion Request</a>
+        <a href="../contact/">Contact Support</a>
+    </nav>
+</footer>
 
 </body>
 </html>
